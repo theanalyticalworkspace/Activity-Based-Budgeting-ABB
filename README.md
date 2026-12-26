@@ -49,6 +49,7 @@ An automated, interactive **Activity-Based Budgeting (ABB)** web application des
    ```bash
    git clone https://github.com
 
-   npm install
+   
+npm install
 npm run dev
 
