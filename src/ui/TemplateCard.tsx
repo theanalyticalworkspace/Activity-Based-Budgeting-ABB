@@ -1,0 +1,15 @@
+import type { Project } from '../engine/types';
+import { SECTIONS, THEMES, companyOf, getConfig, themeOf } from '../io/templates';
+export function TemplateCard({ p, onProject }: { p: Project; onProject: (n: Project) => void }) {
+  const c = getConfig(p), t = themeOf(c), set = (patch: Partial<typeof c>) => onProject({ ...p, report: { ...c, ...patch } });
+  return (<div className="card"><h3>Report template <small>(used by both the PDF report and the Excel workbook — your own data flows into it)</small></h3>
+    <div className="grid" style={{ marginBottom: 12 }}>{THEMES.map(x => <button key={x.id} aria-label={'theme-' + x.id} onClick={() => set({ theme: x.id })} style={{ textAlign: 'left', cursor: 'pointer', background: 'var(--card)', color: 'var(--tx)', border: x.id === t.id ? '2px solid var(--ac)' : '1px solid var(--line)', borderRadius: 8, padding: 10 }}>
+      <div style={{ display: 'flex', height: 18, borderRadius: 4, overflow: 'hidden', marginBottom: 6 }}>{[x.primary, x.accent, x.light, x.zebra].map(h => <span key={h} style={{ flex: 1, background: '#' + h }} />)}</div><b>{x.name}</b>{x.id === t.id && ' ✓'}<br /><small>{x.blurb}</small></button>)}</div>
+    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+      <label>Report title<br /><input aria-label="report-title" placeholder="Activity-Based Budget Report" value={c.title} onChange={e => set({ title: e.target.value })} /></label>
+      <label>Prepared by<br /><input aria-label="prepared-by" value={c.preparedBy} onChange={e => set({ preparedBy: e.target.value })} /></label>
+      <label>Footer / confidentiality note<br /><input aria-label="report-footer" style={{ width: 320 }} value={c.footer} onChange={e => set({ footer: e.target.value })} /></label></div>
+    <b>PDF sections</b><div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, margin: '6px 0 12px' }}>{SECTIONS.map(([k, l]) => <label key={k}><input type="checkbox" aria-label={'section-' + k} checked={c.sections[k] !== false} onChange={e => set({ sections: { ...c.sections, [k]: e.target.checked } })} /> {l}</label>)}</div>
+    <div style={{ border: '1px solid var(--line)', borderRadius: 6, overflow: 'hidden', maxWidth: 520, background: '#fff', color: '#222' }} aria-label="template-preview"><div style={{ background: '#' + t.primary, color: '#fff', padding: '10px 14px' }}><b>{c.title.trim() || 'Activity-Based Budget Report'}</b><br /><small style={{ color: '#ddd' }}>{companyOf(p) || 'Your company'} · {p.basePeriod} → {p.budgetPeriod}</small></div><div style={{ height: 3, background: '#' + t.accent }} />
+      <table style={{ minWidth: 0, fontSize: 11 }}><thead><tr style={{ background: '#' + t.primary, color: '#fff' }}><th style={{ color: '#fff' }}>Line</th><th className="n" style={{ color: '#fff' }}>Actual</th><th className="n" style={{ color: '#fff' }}>Budget</th></tr></thead><tbody><tr style={{ background: '#' + t.zebra }}><td>Sample line</td><td className="n">1,000</td><td className="n">1,040</td></tr><tr><td><b>Total</b></td><td className="n"><b>1,000</b></td><td className="n"><b>1,040</b></td></tr></tbody></table></div></div>);
+}
