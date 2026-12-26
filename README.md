@@ -42,14 +42,14 @@ An automated, interactive **Activity-Based Budgeting (ABB)** web application des
 7. **Executive Dashboard & Scenarios:** Analyze visual breakdowns, test what-if assumptions, verify audit checks, and export reports.
 
 ---
-
 ## Getting Started
 
 1. Clone the repository:
    ```bash
    git clone https://github.com
+   cd Activity-Based-Budgeting-ABB
 
-   
 npm install
 npm run dev
+
 
